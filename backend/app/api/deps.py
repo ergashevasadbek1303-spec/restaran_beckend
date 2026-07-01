@@ -5,7 +5,9 @@ Shared dependencies: database session, current user authentication.
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+# pyrefly: ignore [missing-import]
 from sqlalchemy.ext.asyncio import AsyncSession
+# pyrefly: ignore [missing-import]
 from sqlalchemy import select
 from app.core.database import get_db
 from app.core.security import verify_access_token

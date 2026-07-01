@@ -1,0 +1,50 @@
+services:
+  # ========== Backend (FastAPI + Python) ==========
+  - type: web
+    name: osio-restaurant-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: Osio Restaurant
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FIRST_SUPERADMIN_USERNAME
+        value: admin
+      - key: FIRST_SUPERADMIN_EMAIL
+        sync: false
+      - key: FIRST_SUPERADMIN_PASSWORD
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+  # ========== Frontend (Next.js) ==========
+  - type: web
+    name: osio-restaurant
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: node .next/standalone/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_NAME
+        value: Osio Restaurant

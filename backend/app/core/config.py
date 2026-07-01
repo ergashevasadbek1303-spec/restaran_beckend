@@ -4,6 +4,7 @@ Barcha konfiguratsiyalar .env fayldan o'qiladi (Pydantic Settings orqali).
 Hech qanday secret hardcode qilinmaydi.
 """
 
+# pyrefly: ignore [missing-import]
 from pydantic_settings import BaseSettings
 from typing import List
 

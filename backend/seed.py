@@ -6,6 +6,7 @@ import os
 os.chdir("c:\\Users\\Vodiy Computers\\Desktop\\restaran\\backend")
 
 import asyncio
+# pyrefly: ignore [missing-import]
 from sqlalchemy import select
 from app.core.database import AsyncSessionLocal
 from app.models import Category, MenuItem, User, Reservation, Contact

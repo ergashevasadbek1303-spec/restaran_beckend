@@ -3,7 +3,9 @@ Osio Restaurant — Database Connection (Neon PostgreSQL)
 Async SQLAlchemy engine + session factory.
 """
 
+# pyrefly: ignore [missing-import]
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+# pyrefly: ignore [missing-import]
 from sqlalchemy.orm import DeclarativeBase
 from app.core.config import settings
 

@@ -79,3 +79,22 @@ async def update_reservation_status(
     await db.refresh(reservation)
 
     return reservation
+
+
+@router.delete("/{reservation_id}", status_code=204)
+async def delete_reservation(
+    reservation_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Bronni o'chirish — Admin only."""
+    result = await db.execute(
+        select(Reservation).where(Reservation.id == reservation_id)
+    )
+    reservation = result.scalar_one_or_none()
+
+    if not reservation:
+        raise HTTPException(status_code=404, detail="Bron topilmadi")
+
+    await db.delete(reservation)
+

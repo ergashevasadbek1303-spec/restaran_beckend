@@ -71,3 +71,20 @@ async def mark_as_read(
     await db.refresh(contact)
 
     return contact
+
+
+@router.delete("/{contact_id}", status_code=204)
+async def delete_contact(
+    contact_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Xabarni o'chirish — Admin only."""
+    result = await db.execute(select(Contact).where(Contact.id == contact_id))
+    contact = result.scalar_one_or_none()
+
+    if not contact:
+        raise HTTPException(status_code=404, detail="Xabar topilmadi")
+
+    await db.delete(contact)
+
