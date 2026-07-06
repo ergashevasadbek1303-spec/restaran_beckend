@@ -32,14 +32,14 @@ export async function login(credentials: LoginCredentials): Promise<TokenRespons
 }
 
 // ─── Demo Login (when backend is unavailable) ────
-export function demoLogin(): User {
+export function demoLogin(role: "admin" | "chef" | "waiter" = "admin"): User {
   const token = "osio_demo_" + Date.now() + "_" + Math.random().toString(36).slice(2);
   const user: User = {
     id: "demo-1",
-    username: "admin",
-    email: "admin@osiorestaurant.uz",
+    username: role,
+    email: `${role}@osiorestaurant.uz`,
     is_active: true,
-    role: "admin",
+    role: role,
     created_at: new Date().toISOString(),
   };
 

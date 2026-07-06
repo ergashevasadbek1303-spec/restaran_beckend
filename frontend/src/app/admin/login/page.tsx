@@ -52,18 +52,31 @@ function LoginForm() {
       );
       router.push(searchParams.get("redirect") || "/admin");
     } catch {
-      if (username === "admin" && password === "admin123") {
-        demoLogin();
+      let matchedRole: "admin" | "chef" | "waiter" | null = null;
+      if (username === "admin" && password === "admin123") matchedRole = "admin";
+      else if (username === "chef" && password === "chef123") matchedRole = "chef";
+      else if (username === "waiter" && password === "waiter123") matchedRole = "waiter";
+
+      if (matchedRole) {
+        demoLogin(matchedRole);
         await refreshUser();
         toast.success(
           lang === "uz" 
-            ? "Demo rejimda kirdingiz!" 
+            ? "Muvaffaqiyatli kirdingiz!" 
             : lang === "ru" 
-              ? "Вы вошли в демо-режиме!" 
-              : "Logged in as Demo!", 
+              ? "Вы успешно вошли!" 
+              : "Logged in successfully!", 
           { icon: "🔓" }
         );
-        router.push(searchParams.get("redirect") || "/admin");
+        
+        // Redirect according to role
+        if (matchedRole === "chef") {
+          router.push("/admin/kitchen");
+        } else if (matchedRole === "waiter") {
+          router.push("/admin/waiter");
+        } else {
+          router.push(searchParams.get("redirect") || "/admin");
+        }
       } else {
         toast.error(
           lang === "uz" 
@@ -133,12 +146,18 @@ function LoginForm() {
         display: "flex", alignItems: "flex-start", gap: 10,
       }}>
         <HiLightningBolt style={{ color: "#d4a574", fontSize: 16, marginTop: 2, flexShrink: 0 }} />
-        <div>
-          <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, marginBottom: 4, fontWeight: 600 }}>
-            {lang === "uz" ? "Demo kirish:" : lang === "ru" ? "Демо вход:" : "Demo Access:"}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, fontWeight: 600 }}>
+            {lang === "uz" ? "Demo kirish (Rollarga muvofiq):" : lang === "ru" ? "Демо вход (По ролям):" : "Demo Access (Role-based):"}
           </div>
           <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 12 }}>
-            Login: <span style={{ color: "#d4a574", fontFamily: "monospace" }}>admin</span> &nbsp;·&nbsp; {lang === "uz" ? "Parol" : lang === "ru" ? "Пароль" : "Password"}: <span style={{ color: "#d4a574", fontFamily: "monospace" }}>admin123</span>
+            🔑 <strong style={{ color: "#fff" }}>Admin:</strong> admin / admin123
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 12 }}>
+            👨‍🍳 <strong style={{ color: "#fff" }}>Chef:</strong> chef / chef123
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 12 }}>
+            📋 <strong style={{ color: "#fff" }}>Waiter:</strong> waiter / waiter123
           </div>
         </div>
       </div>

@@ -94,23 +94,20 @@ export default function Navbar() {
             {/* Status + Phone */}
             <div className="nav-extra-info" style={{ display: "flex", alignItems: "center", gap: 10 }}>
               {(() => {
-                const hour = new Date().getHours();
-                const isOpen = hour >= 10 && hour < 23;
+                const isOpen = true; // 24/7 Open
                 return (
                   <div style={{
                     display: "flex", alignItems: "center", gap: 6,
                     padding: "5px 12px", borderRadius: 50,
-                    background: isOpen ? "rgba(34,197,94,0.08)" : "rgba(239,68,68,0.08)",
-                    border: `1px solid ${isOpen ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)"}`,
+                    background: "rgba(34,197,94,0.08)",
+                    border: "1px solid rgba(34,197,94,0.2)",
                   }}>
                     <div className="status-dot" style={{
                       width: 6, height: 6, borderRadius: "50%",
-                      background: isOpen ? "#22c55e" : "#ef4444",
+                      background: "#22c55e",
                     }} />
-                    <span style={{ fontSize: 11, fontWeight: 600, color: isOpen ? "#22c55e" : "#ef4444", letterSpacing: 0.5 }}>
-                      {isOpen
-                        ? (lang === "uz" ? "Ochiq" : lang === "ru" ? "Открыто" : "Open")
-                        : (lang === "uz" ? "Yopiq" : lang === "ru" ? "Закрыто" : "Closed")}
+                    <span style={{ fontSize: 11, fontWeight: 600, color: "#22c55e", letterSpacing: 0.5 }}>
+                      {lang === "uz" ? "24/7 Ochiq" : lang === "ru" ? "24/7 Открыто" : "24/7 Open"}
                     </span>
                   </div>
                 );

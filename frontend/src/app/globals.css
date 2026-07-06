@@ -109,7 +109,6 @@ body {
   background-clip: text;
 }
 
-/* ═══ Buttons ═══ */
 .btn-gold {
   background: linear-gradient(135deg, #d4a574, #b8834a);
   color: #0a0a0a;
@@ -118,6 +117,7 @@ body {
   border-radius: 50px;
   border: none;
   cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.2);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   font-size: 0.95rem;
   display: inline-flex;
@@ -142,7 +142,7 @@ body {
 }
 .btn-gold:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(212,165,116,0.35);
+  box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4), 0 0 10px rgba(212, 165, 116, 0.2);
 }
 .btn-gold:active {
   transform: translateY(-1px);
@@ -155,6 +155,7 @@ body {
   padding: 12px 32px;
   border-radius: 50px;
   cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   font-size: 0.95rem;
   font-weight: 500;
@@ -181,7 +182,7 @@ body {
 .btn-outline:hover {
   border-color: #d4a574;
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(212,165,116,0.15);
+  box-shadow: 0 10px 25px rgba(212, 165, 116, 0.2), 0 0 8px rgba(212, 165, 116, 0.1);
 }
 
 .btn-danger {
@@ -214,11 +215,12 @@ body {
   font-size: 0.95rem;
   font-family: 'Inter', sans-serif;
   outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
 }
 .input-field:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212,165,116,0.1);
+  box-shadow: 0 0 0 3px rgba(212,165,116,0.15), 0 4px 20px rgba(212,165,116,0.15);
   background: var(--card-light-bg);
 }
 .input-field::placeholder {
@@ -325,6 +327,12 @@ body {
 .admin-sidebar {
   background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
   border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+[data-theme="light"] .admin-sidebar {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border-right: 1px solid rgba(148,163,184,0.25);
 }
 
 .admin-card {
@@ -334,10 +342,23 @@ body {
   border: 1px solid rgba(255,255,255,0.06);
   border-radius: 16px;
   padding: 24px;
-  transition: border-color 0.3s;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 1px 1px 0 rgba(255, 255, 255, 0.05) inset;
+  transition: border-color 0.3s, background 0.5s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 .admin-card:hover {
-  border-color: rgba(255,255,255,0.1);
+  border-color: rgba(212,165,116,0.25);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 15px rgba(212, 165, 116, 0.05);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .admin-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148,163,184,0.2);
+  box-shadow: 0 10px 30px -10px rgba(148, 163, 184, 0.15);
+}
+[data-theme="light"] .admin-card:hover {
+  border-color: rgba(212,165,116,0.4);
+  box-shadow: 0 20px 40px -15px rgba(148, 163, 184, 0.25), 0 0 15px rgba(212, 165, 116, 0.08);
 }
 
 .table-row {
@@ -345,6 +366,9 @@ body {
 }
 .table-row:hover {
   background: rgba(212,165,116,0.05);
+}
+[data-theme="light"] .table-row:hover {
+  background: rgba(212,165,116,0.08);
 }
 
 /* ═══ Badge ═══ */
@@ -594,4 +618,45 @@ a:hover .whatsapp-tooltip {
   .nav-extra-info {
     display: none !important;
   }
+}
+
+/* Sidebar scrollbar styling */
+.admin-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.admin-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(212, 165, 116, 0.3);
+  border-radius: 4px;
+}
+.admin-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 165, 116, 0.6);
+}
+
+/* ═══ Glassmorphism utility with rich shadow ═══ */
+.glass {
+  background: rgba(26, 26, 46, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.glass-hover:hover {
+  background: rgba(26, 26, 46, 0.8);
+  border-color: rgba(212, 165, 116, 0.25);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 165, 116, 0.1);
+  transform: translateY(-2px);
+}
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(148, 163, 184, 0.15);
+}
+[data-theme="light"] .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(212, 165, 116, 0.4);
+  box-shadow: 0 12px 40px 0 rgba(148, 163, 184, 0.25), 0 0 15px rgba(212, 165, 116, 0.15);
 }

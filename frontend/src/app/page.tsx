@@ -93,7 +93,7 @@ export default function HomePage() {
               <HiPhone style={{ color: "var(--gold)" }} /> +998 93 232 55 45
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-deep-muted)", fontSize: 13 }}>
-              <HiClock style={{ color: "var(--gold)" }} /> 10:00 — 23:00
+              <HiClock style={{ color: "var(--gold)" }} /> {lang === "uz" ? "24/7 (24 soat)" : lang === "ru" ? "24/7 (Круглосуточно)" : "24/7 (Open 24/7)"}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-deep-muted)", fontSize: 13 }}>
               <HiLocationMarker style={{ color: "var(--gold)" }} /> {lang === "uz" ? "Toshkent" : lang === "ru" ? "Ташкент" : "Tashkent"}
@@ -116,7 +116,7 @@ export default function HomePage() {
             { icon: <HiStar />, value: `${yearsExp}+`, label: { uz: "Yillik tajriba", ru: "Лет опыта", en: "Years Experience" } },
             { icon: <HiUserGroup />, value: `${happyCust}K+`, label: { uz: "Mamnun mijozlar", ru: "Довольных клиентов", en: "Happy Customers" } },
             { icon: <HiSparkles />, value: `${specDishes}+`, label: { uz: "Maxsus taomlar", ru: "Особых блюд", en: "Special Dishes" } },
-            { icon: <HiClock />, value: `${dailyHours}h`, label: { uz: "Kunlik xizmat", ru: "Часов работы", en: "Daily Service" } },
+            { icon: <HiClock />, value: "24/7", label: { uz: "Ish vaqti", ru: "Время работы", en: "Working Hours" } },
           ].map((stat, i) => (
             <div key={i} className="glass-light glass-hover" style={{
               padding: 32, cursor: "default",

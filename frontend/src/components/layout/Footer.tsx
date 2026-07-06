@@ -140,7 +140,9 @@ export default function Footer() {
                 </div>
                 <div>
                   <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 11, marginBottom: 2, textTransform: "uppercase", letterSpacing: 1 }}>{t("contact.hours")}</div>
-                  <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 14 }}>10:00 — 23:00</div>
+                  <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 14 }}>
+                    {lang === "uz" ? "24/7 (Har kuni, 24 soat)" : lang === "ru" ? "24/7 (Круглосуточно)" : "24/7 (Open 24/7)"}
+                  </div>
                 </div>
               </div>
             </div>

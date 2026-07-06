@@ -46,7 +46,8 @@ export default function ContactPage() {
       color: "#f59e0b", href: "mailto:info@osiorestaurant.uz",
     },
     {
-      icon: <HiClock />, label: t("contact.hours"), value: "10:00 — 23:00",
+      icon: <HiClock />, label: t("contact.hours"), 
+      value: lang === "uz" ? "24/7 (Har kuni, 24 soat)" : lang === "ru" ? "24/7 (Круглосуточно)" : "24/7 (Open 24/7)",
       color: "#8b5cf6",
     },
   ];

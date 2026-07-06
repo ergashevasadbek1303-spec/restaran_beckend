@@ -19,7 +19,7 @@ export interface User {
   username: string;
   email: string;
   is_active: boolean;
-  role: "admin" | "superadmin";
+  role: "admin" | "superadmin" | "chef" | "waiter";
   created_at: string;
 }
 
@@ -121,6 +121,35 @@ export interface ContactCreate {
   email: string;
   subject: string;
   message: string;
+}
+
+// ─── Finance (Kirim-Chiqim) ─────────────────
+export interface FinanceRecord {
+  id: string;
+  type: "income" | "expense";
+  category: string;
+  amount: number;
+  description: string;
+  date: string;
+  month: string; // "2026-07" format
+}
+
+export interface MonthlyFinanceSummary {
+  month: string;
+  totalIncome: number;
+  totalExpense: number;
+  profit: number;
+  records: FinanceRecord[];
+}
+
+export interface ForecastData {
+  predictedIncome: number;
+  predictedExpense: number;
+  predictedVisits: number;
+  confidenceLevel: number;
+  incomeRange: { low: number; high: number };
+  expenseRange: { low: number; high: number };
+  visitsRange: { low: number; high: number };
 }
 
 // ─── Language ───────────────────────────────

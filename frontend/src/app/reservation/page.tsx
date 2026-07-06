@@ -119,9 +119,7 @@ export default function ReservationPage() {
 
   // Time slots
   const timeSlots = [
-    "10:00", "11:00", "12:00", "13:00", "14:00",
-    "15:00", "16:00", "17:00", "18:00", "19:00",
-    "20:00", "21:00", "22:00",
+    "09:00", "12:00", "15:00", "18:00", "21:00", "00:00", "03:00", "06:00"
   ];
 
   const selectedTableObj = tables.find((t) => t.id === selectedTable);
@@ -146,7 +144,9 @@ export default function ReservationPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 36 }}>
               <div className="glass-light" style={{ padding: "16px 14px", textAlign: "center" }}>
                 <HiClock style={{ color: "var(--gold)", fontSize: 22, marginBottom: 6 }} />
-                <div style={{ color: "var(--foreground)", fontSize: 14, fontWeight: 600 }}>10:00 — 23:00</div>
+                <div style={{ color: "var(--foreground)", fontSize: 14, fontWeight: 600 }}>
+                  {lang === "uz" ? "24/7 (24 soat)" : lang === "ru" ? "24/7 (Круглосуточно)" : "24/7 (Open 24/7)"}
+                </div>
                 <div style={{ color: "var(--text-muted)", fontSize: 11, marginTop: 2 }}>
                   {lang === "uz" ? "Ish vaqti" : lang === "ru" ? "Рабочие часы" : "Working Hours"}
                 </div>
