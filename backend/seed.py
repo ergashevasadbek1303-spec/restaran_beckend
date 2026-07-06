@@ -3,7 +3,10 @@ Osio Restaurant — Database Seeding Script
 """
 
 import os
-os.chdir("c:\\Users\\Vodiy Computers\\Desktop\\restaran\\backend")
+import sys
+
+# Ensure the backend directory is in the python path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 import asyncio
 # pyrefly: ignore [missing-import]

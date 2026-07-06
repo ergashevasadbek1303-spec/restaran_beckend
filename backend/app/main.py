@@ -15,6 +15,7 @@ from app.core.database import create_tables, AsyncSessionLocal
 from app.core.security import hash_password
 from app.models import User, Category, MenuItem, Reservation, Contact
 from app.api.v1 import auth, categories, menu_items, reservations, contacts
+from app.api.v1 import analytics, recommendations
 
 
 @asynccontextmanager
@@ -26,6 +27,14 @@ async def lifespan(app: FastAPI):
     # Jadvallarni yaratish
     await create_tables()
     print("[DB] Database jadvallar yaratildi")
+
+    # Ma'lumotlarni avtomatik to'ldirish (seeding)
+    try:
+        from seed import seed as run_seed
+        await run_seed()
+        print("[DB] Database avtomatik to'ldirildi/tekshirildi")
+    except Exception as e:
+        print(f"[DB] Seeding yuklashda xatolik: {e}")
 
     # Birinchi superadminni yaratish (agar mavjud bo'lmasa)
     async with AsyncSessionLocal() as session:
@@ -86,6 +95,8 @@ app.include_router(categories.router, prefix=API_V1_PREFIX)
 app.include_router(menu_items.router, prefix=API_V1_PREFIX)
 app.include_router(reservations.router, prefix=API_V1_PREFIX)
 app.include_router(contacts.router, prefix=API_V1_PREFIX)
+app.include_router(analytics.router, prefix=API_V1_PREFIX)
+app.include_router(recommendations.router, prefix=API_V1_PREFIX)
 
 
 @app.get("/")

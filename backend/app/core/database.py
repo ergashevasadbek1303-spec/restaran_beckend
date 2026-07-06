@@ -10,17 +10,25 @@ from sqlalchemy.orm import DeclarativeBase
 from app.core.config import settings
 
 
+# Create database URL and ensure it has correct dialect for asyncpg
+db_url = settings.DATABASE_URL
+if not db_url.startswith("sqlite"):
+    if db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql+asyncpg://", 1)
+    elif db_url.startswith("postgresql://"):
+        db_url = db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+
 # Create async engine based on database type
-if settings.DATABASE_URL.startswith("sqlite"):
+if db_url.startswith("sqlite"):
     engine = create_async_engine(
-        settings.DATABASE_URL,
+        db_url,
         echo=not settings.is_production,
     )
 else:
-    # Neon PostgreSQL uchun async engine
-    # pool_pre_ping=True — serverless Neon uchun muhim (idle connection'larni tekshiradi)
+    # Neon PostgreSQL/Render PostgreSQL uchun async engine
+    # pool_pre_ping=True — serverless Neon/Render uchun muhim (idle connection'larni tekshiradi)
     engine = create_async_engine(
-        settings.DATABASE_URL,
+        db_url,
         echo=not settings.is_production,
         pool_pre_ping=True,
         pool_size=5,
